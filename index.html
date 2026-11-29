@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1A1208">
+<title>台中・金門・廈門 四日悠閒旅行</title>
+<style>
+:root{
+  --gold:#C9A84C;--gold-light:#E8C96A;--gold-pale:#F5E8C0;
+  --dark:#1A1208;--brown:#3D2B0D;--brown-mid:#5C3D11;
+  --cream:#FAF6EC;--cream-dark:#F0E8D0;
+  --text:#2C1F0A;--text-muted:#7A6040;--white:#FFFFFF;
+  --tab-h:62px;--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px);
+  --radius:16px;--shadow:0 4px 20px rgba(60,30,0,0.15);
+  --sea:#1a6a9e;--warn:#B5462E;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--dark);color:var(--text);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.app-shell{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:720px;margin:0 auto;background:var(--cream)}
+.hero{background:linear-gradient(135deg,#0d2a3e 0%,var(--brown) 60%,var(--dark) 100%);color:var(--gold-pale);padding:calc(var(--safe-top) + 10px) 16px 12px;flex-shrink:0;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(232,201,106,.18),transparent 70%)}
+.hero-top-row{display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:2px;color:var(--gold)}
+.hero-badge{border:1px solid var(--gold);border-radius:20px;padding:2px 10px;font-size:10px}
+.hero-title{font-family:Georgia,"Songti TC",serif;font-size:21px;font-weight:bold;color:var(--gold-light);margin:6px 0 8px}
+.hero-title span{font-size:13px;background:var(--gold);color:var(--dark);border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.hero-dates{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.hero-date-item{background:rgba(255,255,255,.07);border-radius:10px;padding:6px 8px}
+.hero-date-item small{display:block;font-size:10px;color:var(--gold)}
+.hero-date-item b{font-size:13px;color:var(--white)}
+#cdDays{font-size:20px;color:var(--gold-light)}
+.tab-bar{height:var(--tab-h);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--dark);flex-shrink:0;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex:1 0 auto;min-width:58px;scroll-snap-align:start;border:none;background:none;color:rgba(245,232,192,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;border-bottom:3px solid transparent;cursor:pointer}
+.tab-btn .ti{font-size:20px}
+.tab-btn.active{color:var(--gold-light);border-bottom-color:var(--gold)}
+.content-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(var(--safe-bottom) + 24px)}
+.tab-panel{display:none}.tab-panel.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.sec-title{font-family:Georgia,serif;font-size:16px;color:var(--brown);margin:6px 0 10px;display:flex;align-items:center;gap:6px}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.hl{background:linear-gradient(135deg,#0d2a3e,#1a6a9e);color:#fff}
+.hl h3{color:var(--gold-light);font-size:14px;margin-bottom:6px}
+.hl p{font-size:13px;line-height:1.6}
+.ov-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--cream-dark);cursor:pointer}
+.ov-row:last-child{border:none}
+.ov-day{width:54px;height:54px;border-radius:12px;background:var(--brown);color:var(--gold-light);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+.ov-day b{font-size:16px}
+.ov-info h4{font-size:14px;color:var(--brown)}
+.ov-info p{font-size:12px;color:var(--text-muted);margin-top:2px}
+.flight-card{background:linear-gradient(145deg,#141a2e,#232b4a);color:#fff;border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.flight-card.ferry{background:linear-gradient(145deg,#06283a,#0f4c6a)}
+.fc-head{display:flex;justify-content:space-between;font-size:12px;color:var(--gold-light)}
+.fc-route{display:flex;align-items:center;justify-content:space-between;margin:14px 0}
+.fc-pt{text-align:center}.fc-pt b{font-size:26px;letter-spacing:1px}.fc-pt small{display:block;font-size:11px;opacity:.7}
+.fc-pt .tm{font-size:15px;color:var(--gold-light);margin-top:2px}
+.fc-line{flex:1;margin:0 10px;border-top:2px dashed rgba(232,201,106,.5);position:relative;text-align:center}
+.fc-line span{position:relative;top:-12px;background:#1c2340;padding:0 6px;font-size:18px}
+.ferry .fc-line span{background:#0a3a52}
+.fc-foot{display:flex;justify-content:space-between;font-size:12px;opacity:.85;border-top:1px solid rgba(255,255,255,.1);padding-top:8px}
+.progress-wrap{position:sticky;top:-14px;z-index:5;background:var(--cream);padding:6px 0 10px}
+.progress{height:10px;border-radius:6px;background:var(--cream-dark);overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:0;transition:width .3s}
+.progress-txt{font-size:12px;color:var(--text-muted);margin-top:4px;display:flex;justify-content:space-between}
+.progress-txt button{border:none;background:none;color:var(--warn);font-size:12px}
+.cl-cat{font-weight:bold;color:var(--brown);font-size:14px;margin-bottom:8px}
+.cl-item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--cream-dark);cursor:pointer;user-select:none}
+.cl-item:last-child{border:none}
+.cl-checkbox{width:22px;height:22px;border-radius:6px;border:2px solid var(--gold);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.cl-item.checked .cl-checkbox{background:var(--gold)}
+.cl-item.checked .cl-checkbox::after{content:"✓";color:#fff;font-size:14px;font-weight:bold}
+.cl-item.checked .cl-label{text-decoration:line-through;color:var(--text-muted)}
+.cl-label{font-size:14px}
+.day-chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.day-chip{flex-shrink:0;border:1px solid var(--gold);background:var(--white);color:var(--brown);border-radius:20px;padding:5px 14px;font-size:12px}
+.day-chip.active{background:var(--brown);color:var(--gold-light)}
+.day-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px;scroll-margin-top:10px}
+.day-hero-img-wrap{height:140px;position:relative;overflow:hidden}
+.day-hero-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.day-hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55));display:flex;align-items:flex-start;justify-content:space-between;padding:10px 12px;color:#fff}
+.day-card-num{background:var(--gold);color:var(--dark);font-weight:bold;font-size:12px;border-radius:8px;padding:3px 10px}
+.day-card-date{font-size:12px;margin-top:6px;text-shadow:0 1px 3px #000}
+.day-flag{font-size:20px}
+.day-card-title{font-family:Georgia,"Songti TC",serif;font-style:italic;font-size:16px;color:var(--brown);padding:12px 14px 4px}
+.plan-note{margin:8px 14px;padding:10px;border-radius:10px;background:#FFF4E0;border-left:4px solid var(--gold);font-size:12px;line-height:1.6;color:var(--brown-mid)}
+.plan-switch{display:flex;margin:8px 14px;background:var(--cream-dark);border-radius:12px;padding:3px}
+.plan-switch button{flex:1;border:none;background:none;padding:8px 4px;border-radius:10px;font-size:13px;color:var(--brown)}
+.plan-switch button.active{background:var(--brown);color:var(--gold-light)}
+.spot-cards{padding:6px 14px}
+.spot-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px dashed var(--cream-dark)}
+.spot-item:last-child{border:none}
+.spot-img-wrap{width:56px;height:56px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--cream-dark)}
+.spot-img-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.spot-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:26px}
+.spot-info{flex:1;min-width:0}
+.spot-time{font-size:11px;color:var(--sea);font-weight:bold;font-variant-numeric:tabular-nums}
+.spot-name{font-size:14px;font-weight:bold;color:var(--text);margin-top:1px}
+.spot-desc{font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.5}
+.spot-foot{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px;align-items:center}
+.spot-badge{font-size:10px;border-radius:6px;padding:1px 7px;background:var(--gold-pale);color:var(--brown-mid)}
+.b-航班,.b-船班{background:#DDE8F7;color:#1a3a6e}.b-餐食,.b-美食{background:#FCE3D6;color:#8a3a1a}.b-特殊安排{background:#FBD9D2;color:var(--warn)}.b-住宿{background:#E6DEF5;color:#4a3a80}.b-租車,.b-交通{background:#E4ECE4;color:#2a5a2a}
+.map-btn{font-size:10px;text-decoration:none;border-radius:6px;padding:1px 7px;border:1px solid}
+.map-g{color:#1a73e8;border-color:#1a73e8}.map-a{color:#0a8f4a;border-color:#0a8f4a}
+.snack-box{margin:4px 14px 10px;background:var(--cream);border-radius:12px;padding:10px}
+.snack-box h5{font-size:13px;color:var(--brown);margin-bottom:6px}
+.snack{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dotted var(--cream-dark);font-size:12px}
+.snack:last-child{border:none}
+.snack .n{font-weight:bold;color:var(--text)}.snack .d{color:var(--text-muted)}
+.day-meals-hotel{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 14px;background:linear-gradient(180deg,#fff,var(--cream))}
+.chip{font-size:11px;border-radius:14px;padding:4px 10px;background:var(--cream-dark);color:var(--brown)}
+.chip.hotel{background:var(--brown);color:var(--gold-light)}
+.note-card{display:flex;gap:12px}
+.note-card .ni{font-size:26px;flex-shrink:0}
+.note-card h4{font-size:14px;color:var(--brown);margin-bottom:4px}
+.note-card p{font-size:13px;line-height:1.65;color:var(--text)}
+.note-card.warn{border-left:4px solid var(--warn)}
+.live-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:11px;color:var(--text-muted)}
+.live-head button{border:1px solid var(--gold);background:var(--white);border-radius:14px;padding:4px 12px;font-size:12px;color:var(--brown)}
+.wx-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.wc{background:linear-gradient(160deg,#1a3a6e,#4a7fbf);color:#fff;border-radius:14px;padding:12px}
+.wc-top{display:flex;justify-content:space-between;font-size:12px}
+.wc-now{font-size:28px;font-weight:bold;margin:4px 0}
+.wc-now small{font-size:22px}
+.wc-sub{font-size:11px;opacity:.8}
+.wc-forecast-row{display:flex;justify-content:space-between;font-size:11px;padding-top:4px;margin-top:4px;border-top:1px solid rgba(255,255,255,.15)}
+.rate-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--cream-dark)}
+.rate-row:last-child{border:none}
+.rate-row .rf{font-size:26px}
+.rate-row .rv{margin-left:auto;text-align:right}
+.rate-row .rv b{font-size:17px;color:var(--brown)}
+.rate-row .rv small{display:block;font-size:11px;color:var(--text-muted)}
+.calc{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px}
+.calc input{flex:1;padding:8px;border:1px solid var(--gold);border-radius:10px;font-size:16px;width:100%}
+.fs-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--cream-dark);font-size:13px}
+.fs-row:last-child{border:none}
+.fs-row a{font-size:11px;color:var(--sea)}
+.cd-pill{background:var(--gold-pale);color:var(--brown);border-radius:10px;padding:3px 8px;font-size:12px;font-weight:bold}
+.muted{font-size:11px;color:var(--text-muted);line-height:1.6}
+.trk{padding:8px 0;border-bottom:1px solid var(--cream-dark)}.trk:last-child{border:none}
+.trk-btn{border:1px solid var(--sea);background:#fff;color:var(--sea);border-radius:14px;padding:6px 12px;font-size:12px;min-height:34px;flex-shrink:0}
+.trk-out{font-size:12px;line-height:1.6;padding:4px 0}
+.trk-live{color:#0a6a3a;font-size:13px}
+.trk-links{display:flex;gap:12px;flex-wrap:wrap;font-size:11px}.trk-links a{color:var(--sea)}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <div class="hero">
+    <div class="hero-top-row">
+      <div class="hero-badge">✦ 小三通悠閒遊 ✦</div>
+      <div>TAICHUNG · KINMEN · XIAMEN</div>
+    </div>
+    <div class="hero-title">台中・金門・廈門 <span>4 日</span></div>
+    <div class="hero-dates">
+      <div class="hero-date-item"><small>出發</small><b>01/29（五）</b></div>
+      <div class="hero-date-item"><small>返台</small><b>02/01（一）</b></div>
+      <div class="hero-date-item"><small id="cdLabel">距出發</small><b><span id="cdDays">－</span> 天</b></div>
+    </div>
+  </div>
+
+  <div class="tab-bar" id="tabBar">
+    <button class="tab-btn active" data-tab="0"><span class="ti">🗺️</span>總覽</button>
+    <button class="tab-btn" data-tab="1"><span class="ti">✈️</span>航班船班</button>
+    <button class="tab-btn" data-tab="2"><span class="ti">✅</span>Check List</button>
+    <button class="tab-btn" data-tab="3"><span class="ti">📅</span>每日行程</button>
+    <button class="tab-btn" data-tab="4"><span class="ti">⚠️</span>注意事項</button>
+    <button class="tab-btn" data-tab="5"><span class="ti">📡</span>即時資訊</button>
+  </div>
+
+  <div class="content-area" id="content">
+    <div class="tab-panel active" id="tab0"></div>
+    <div class="tab-panel" id="tab1"></div>
+    <div class="tab-panel" id="tab2"></div>
+    <div class="tab-panel" id="tab3"></div>
+    <div class="tab-panel" id="tab4"></div>
+    <div class="tab-panel" id="tab5"></div>
+  </div>
+</div>
+
+<script>
+const DAYS = [{"num": "DAY 1", "date": "2027/01/29（五）", "flag": "🇹🇼→🏝️", "title": "台中 → 金門｜西南向順遊，不折返", "banner": "day01", "meals": ["早：自理", "午：壽記粥糜", "晚：陳堂蒔光"], "hotel": "水頭古洋樓花磚民宿", "spots": [{"t": "08:45-09:15", "n": "台中國際機場報到", "d": "華信航空 AE763 報到", "i": "🛫", "b": "航班", "g": "台中國際機場", "a": "", "img": "spot_airport"}, {"t": "10:15-11:20", "n": "AE763 台中 RMQ → 金門 KNH", "d": "實際已訂航班", "i": "✈️", "b": "航班", "g": "金門尚義機場", "a": "", "img": "spot_airport"}, {"t": "11:20-12:05", "n": "領行李＋冠城租車取車", "d": "機場取 Toyota VIOS 五人座，預約 12:00", "i": "🚗", "b": "租車", "g": "金門尚義機場", "a": "", "img": "spot_car"}, {"t": "12:10-13:00", "n": "午餐｜壽記粥糜（廣東粥）", "d": "金城莒光路一段；取車後往金城用餐，再順向往莒光樓、翟山與水頭", "i": "🍲", "b": "餐食", "g": "壽記粥糜 金門", "a": "", "img": ""}, {"t": "13:10-14:00", "n": "莒光樓", "d": "第一站：金城南側代表地標", "i": "🏯", "b": "景點", "g": "莒光樓 金門", "a": "", "img": "spot_juguang"}, {"t": "14:15-15:05", "n": "翟山坑道", "d": "由莒光樓續往西南，動線自然銜接", "i": "⚓", "b": "景點", "g": "翟山坑道 金門", "a": "", "img": "spot_zhaishan"}, {"t": "15:20-17:05", "n": "水頭聚落＋得月樓", "d": "往水頭方向前進，民宿也在水頭區域", "i": "🏘️", "b": "景點", "g": "水頭聚落 金門", "a": "", "img": "spot_shuitou"}, {"t": "17:15-18:45", "n": "晚餐｜陳堂蒔光", "d": "金城鎮西海路一段，接近水頭，景點後順向晚餐", "i": "🍽️", "b": "餐食", "g": "陳堂蒔光 金門", "a": "", "img": ""}, {"t": "18:55-19:15", "n": "水頭古洋樓花磚民宿 Check-in", "d": "晚餐後直接進民宿，一路往西南、水頭收尾", "i": "🏡", "b": "住宿", "g": "水頭古洋樓花磚民宿 金門", "a": "", "img": "spot_minsu"}, {"t": "19:15 後", "n": "民宿休息", "d": "隔日早餐後退房，行李直接放車上", "i": "🌙", "b": "", "g": "", "a": "", "img": ""}]}, {"num": "DAY 2", "date": "2027/01/30（六）", "flag": "🏝️→🇨🇳", "title": "金門 → 廈門｜早餐後退房、自駕完再還車", "banner": "day02", "meals": ["早：民宿早餐", "午：良金牧場工廠總店", "晚：中山路小吃"], "hotel": "廈門海港英迪格酒店（鷺江道 16 號）", "spots": [{"t": "07:20-08:00", "n": "民宿早餐", "d": "早餐後將全部行李放上租車", "i": "🥐", "b": "餐食", "g": "", "a": "", "img": ""}, {"t": "08:00-08:15", "n": "退房／出發", "d": "不再返回民宿，直接開始東半島景點", "i": "🧳", "b": "", "g": "", "a": "", "img": ""}, {"t": "08:40-09:35", "n": "山后民俗文化村", "d": "閩南傳統建築群", "i": "🏮", "b": "景點", "g": "山后民俗文化村 金門", "a": "", "img": "spot_shanhou"}, {"t": "09:50-10:40", "n": "獅山砲陣地", "d": "坑道砲陣地與操砲表演", "i": "💥", "b": "景點", "g": "獅山砲陣地 金門", "a": "", "img": "spot_shishan"}, {"t": "10:55-11:55", "n": "午餐｜良金牧場工廠總店", "d": "吃完午餐後直接開車前往還車點", "i": "🥩", "b": "餐食", "g": "良金牧場工廠總店 金門", "a": "", "img": "spot_ranch"}, {"t": "11:55-12:25", "n": "前往冠城租車約定還車處", "d": "車上已放好全部行李，不需折返民宿", "i": "🚗", "b": "租車", "g": "", "a": "", "img": "spot_car"}, {"t": "12:25-12:45", "n": "還車／辦理交車", "d": "請提前與冠城確認當日接駁集合地點與時間", "i": "🔑", "b": "租車", "g": "", "a": "", "img": "spot_car"}, {"t": "12:45-13:05", "n": "冠城接駁車 → 水頭碼頭", "d": "搭租車行接駁車前往碼頭", "i": "🚐", "b": "交通", "g": "金門水頭碼頭", "a": "", "img": "spot_ferry"}, {"t": "13:05-14:20", "n": "水頭碼頭報到／通關／候船", "d": "為 14:30 船班保留約 85 分鐘，不排其他活動", "i": "🛂", "b": "特殊安排", "g": "金門水頭碼頭", "a": "", "img": "spot_ferry"}, {"t": "14:30-15:00", "n": "小三通｜水頭 → 廈門五通", "d": "固定去程船班", "i": "⛴️", "b": "船班", "g": "", "a": "", "img": "spot_ferry"}, {"t": "15:00-16:15", "n": "入境／前往英迪格酒店", "d": "廈門五通客運碼頭入境", "i": "🛃", "b": "交通", "g": "廈門五通客運碼頭", "a": "廈門五通客運碼頭", "img": ""}, {"t": "16:15-17:30", "n": "英迪格酒店 Check-in／休息", "d": "鷺江道 16 號", "i": "🏨", "b": "住宿", "g": "廈門海港英迪格酒店", "a": "廈門海港英迪格酒店", "img": "spot_hotel"}, {"t": "18:00-21:00", "n": "中山路步行街自由逛吃", "d": "不指定正餐店，多樣少量、全家分食（見下方小吃清單）", "i": "🏮", "b": "美食", "g": "廈門中山路步行街", "a": "廈門中山路步行街", "img": "spot_zhongshan"}, {"t": "21:00-21:20", "n": "步行返回英迪格酒店", "d": "回房休息", "i": "🌙", "b": "", "g": "", "a": "", "img": ""}], "snacks": [{"n": "黃則和花生湯", "d": "花生湯＋油條，先以甜品暖胃", "i": "🥜", "q": "黃則和花生湯店 中山路 廈門"}, {"n": "海蠣煎", "d": "三人分一份，外酥內嫩", "i": "🦪", "q": "蓮歡海蠣煎 廈門"}, {"n": "1980燒肉粽", "d": "份量較足，建議共食", "i": "🍙", "q": "1980燒肉粽 中山路 廈門"}, {"n": "沙茶麵", "d": "點小碗或三人分食，配料自由選", "i": "🍜", "q": "月華沙茶麵 廈門"}, {"n": "原巷口魚丸／炸五香", "d": "油炸與清湯擇一或各點少量", "i": "🍡", "q": "原巷口魚丸鋪 中山路 廈門"}, {"n": "麻糍／四果湯", "d": "最後以甜點收尾", "i": "🍧", "q": "中山路 麻糍 四果湯 廈門"}]}, {"num": "DAY 3", "date": "2027/01/31（日）", "flag": "🇨🇳", "title": "彈性雙方案｜先看鼓浪嶼船票再決定", "banner": "day03", "meals": ["早：英迪格酒店", "午：龍頭路／植物園周邊", "晚：舒友海鮮自助"], "hotel": "廈門海港英迪格酒店", "note": "方案 A 鼓浪嶼：只有能買到約 08:50-09:30 的上午船票才採用（船票實名預約，台胞證旅客建議提早 45-60 分鐘到碼頭）。<br>方案 B 廈門本島：若船票時段不理想或需久候，直接改走萬石植物園＋鐘鼓索道＋沙坡尾。兩方案皆保留 17:30 舒友海鮮自助。", "plans": {"A": [{"t": "07:00-07:45", "n": "英迪格酒店早餐", "d": "稍微提早早餐", "i": "🥐", "b": "餐食", "g": "", "a": "", "img": ""}, {"t": "07:45-08:15", "n": "前往郵輪中心廈鼓碼頭", "d": "", "i": "🚕", "b": "交通", "g": "郵輪中心廈鼓碼頭", "a": "郵輪中心廈鼓碼頭", "img": "spot_ferry"}, {"t": "08:15-09:00", "n": "安檢／換取或核驗登船憑證", "d": "台胞證旅客宜提早到碼頭辦理", "i": "🛂", "b": "特殊安排", "g": "", "a": "", "img": ""}, {"t": "09:00 前後", "n": "搭船前往三丘田碼頭", "d": "以實際搶到的 08:50-09:30 左右班次為優先", "i": "⛴️", "b": "船班", "g": "", "a": "", "img": "spot_ferry"}, {"t": "09:30-10:10", "n": "最美轉角＋萬國建築散步", "d": "", "i": "📸", "b": "景點", "g": "鼓浪嶼 最美轉角", "a": "鼓浪嶼 最美轉角", "img": "spot_corner"}, {"t": "10:15-11:10", "n": "日光岩", "d": "登頂量力而行", "i": "⛰️", "b": "含門票", "g": "日光岩 鼓浪嶼", "a": "日光岩 鼓浪嶼", "img": "spot_sunlight"}, {"t": "11:20-12:10", "n": "菽莊花園", "d": "", "i": "🌺", "b": "含門票", "g": "菽莊花園 鼓浪嶼", "a": "菽莊花園 鼓浪嶼", "img": "spot_shuzhuang"}, {"t": "12:15-13:15", "n": "龍頭路午餐／小吃", "d": "簡單吃，晚上保留海鮮自助食量", "i": "🍢", "b": "餐食", "g": "龍頭路 鼓浪嶼", "a": "龍頭路 鼓浪嶼", "img": "spot_longtou"}, {"t": "13:15-14:20", "n": "龍頭路＋歷史街巷慢走", "d": "不再塞入其他付費館", "i": "🚶", "b": "", "g": "", "a": "", "img": ""}, {"t": "14:20-15:10", "n": "前往三丘田／候船", "d": "返程不綁固定班次，但保留排隊時間", "i": "⛴️", "b": "船班", "g": "", "a": "", "img": "spot_ferry"}, {"t": "15:10-15:40", "n": "返回廈門本島", "d": "實際依現場返程班次", "i": "⛴️", "b": "船班", "g": "", "a": "", "img": ""}, {"t": "15:40-16:40", "n": "回英迪格休息", "d": "晚餐前休息約 1 小時", "i": "🏨", "b": "", "g": "", "a": "", "img": "spot_hotel"}, {"t": "17:00-17:30", "n": "前往舒友海鮮大酒樓", "d": "", "i": "🚕", "b": "交通", "g": "舒友海鮮大酒樓 白鷺洲總店 廈門", "a": "舒友海鮮大酒樓 白鷺洲總店 廈門", "img": ""}, {"t": "17:30-20:00", "n": "晚餐｜舒友海鮮自助", "d": "固定保留", "i": "🦞", "b": "特殊安排", "g": "舒友海鮮大酒樓 白鷺洲總店 廈門", "a": "舒友海鮮大酒樓 白鷺洲總店 廈門", "img": "spot_seafood"}], "B": [{"t": "07:30-08:30", "n": "英迪格酒店早餐", "d": "不用趕碼頭，正常吃早餐", "i": "🥐", "b": "餐食", "g": "", "a": "", "img": ""}, {"t": "08:45-09:10", "n": "前往廈門園林植物園", "d": "", "i": "🚕", "b": "交通", "g": "廈門園林植物園", "a": "廈門園林植物園", "img": ""}, {"t": "09:10-11:30", "n": "萬石植物園慢遊", "d": "以雨林世界、多肉植物區等核心區域為主", "i": "🌵", "b": "含門票", "g": "廈門園林植物園 萬石植物園", "a": "廈門園林植物園 萬石植物園", "img": "spot_botanic"}, {"t": "11:35-12:20", "n": "鐘鼓索道", "d": "若當日有票可搭乘，從高處看廈門本島；沒票就延長植物園散步", "i": "🚡", "b": "特殊安排", "g": "鐘鼓索道 廈門", "a": "鐘鼓索道 廈門", "img": "spot_cable"}, {"t": "12:30-13:30", "n": "午餐｜植物園／廈大周邊", "d": "選簡單閩南料理", "i": "🍜", "b": "餐食", "g": "", "a": "", "img": ""}, {"t": "13:45-15:15", "n": "沙坡尾藝術西區＋避風塢", "d": "本島慢走、咖啡休息", "i": "🎨", "b": "景點", "g": "沙坡尾藝術西區 廈門", "a": "沙坡尾藝術西區 廈門", "img": "spot_shapowei"}, {"t": "15:15-16:30", "n": "回英迪格休息", "d": "保留下午休息時間", "i": "🏨", "b": "", "g": "", "a": "", "img": "spot_hotel"}, {"t": "17:00-17:30", "n": "前往舒友海鮮大酒樓", "d": "", "i": "🚕", "b": "交通", "g": "舒友海鮮大酒樓 白鷺洲總店 廈門", "a": "舒友海鮮大酒樓 白鷺洲總店 廈門", "img": ""}, {"t": "17:30-20:00", "n": "晚餐｜舒友海鮮自助", "d": "白鷺洲東路 1 號 A 座", "i": "🦞", "b": "特殊安排", "g": "舒友海鮮大酒樓 白鷺洲總店 廈門", "a": "舒友海鮮大酒樓 白鷺洲總店 廈門", "img": "spot_seafood"}]}}, {"num": "DAY 4", "date": "2027/02/01（一）", "flag": "🇨🇳→🇹🇼", "title": "廈門 → 金門 → 台中｜15:30 回程小三通", "banner": "day04", "meals": ["早：英迪格酒店", "午：老廈門料理", "晚：自理"], "hotel": "溫暖的家 🏠", "spots": [{"t": "07:30-08:30", "n": "英迪格酒店早餐", "d": "早餐後整理行李", "i": "🥐", "b": "餐食", "g": "", "a": "", "img": ""}, {"t": "08:30 前", "n": "先退房、寄放行李", "d": "訂單要求 12:00 前退房", "i": "🧳", "b": "特殊安排", "g": "", "a": "", "img": ""}, {"t": "09:00-10:05", "n": "南普陀寺", "d": "", "i": "🛕", "b": "景點", "g": "南普陀寺 廈門", "a": "南普陀寺 廈門", "img": "spot_nanputuo"}, {"t": "10:20-11:15", "n": "八市／開禾路老城散步", "d": "避免與 1/31 方案 B 的沙坡尾重複；可買伴手禮", "i": "🐟", "b": "景點", "g": "廈門八市 開禾路", "a": "廈門八市 開禾路", "img": "spot_bashi"}, {"t": "11:25-12:15", "n": "午餐｜老廈門料理", "d": "控制用餐時間", "i": "🍲", "b": "餐食", "g": "", "a": "", "img": ""}, {"t": "12:15-12:40", "n": "回英迪格取行李", "d": "", "i": "🏨", "b": "", "g": "廈門海港英迪格酒店", "a": "廈門海港英迪格酒店", "img": "spot_hotel"}, {"t": "12:40-13:25", "n": "前往五通碼頭", "d": "", "i": "🚕", "b": "交通", "g": "廈門五通客運碼頭", "a": "廈門五通客運碼頭", "img": ""}, {"t": "13:45-15:20", "n": "五通碼頭報到／出境", "d": "為 15:30 船班預留約 90 分鐘", "i": "🛂", "b": "特殊安排", "g": "", "a": "", "img": "spot_ferry"}, {"t": "15:30-16:00", "n": "小三通｜廈門五通 → 金門水頭", "d": "修正後回程船班", "i": "⛴️", "b": "船班", "g": "", "a": "", "img": "spot_ferry"}, {"t": "16:00-16:35", "n": "金門入境／前往機場", "d": "入境後直接搭車前往尚義機場", "i": "🚕", "b": "交通", "g": "金門尚義機場", "a": "", "img": ""}, {"t": "16:35-18:15", "n": "AE770 報到／安檢／候機", "d": "比原 16:15 船班多出 45 分鐘銜接餘裕", "i": "🛫", "b": "航班", "g": "", "a": "", "img": "spot_airport"}, {"t": "18:45-19:40", "n": "AE770 金門 KNH → 台中 RMQ", "d": "實際已訂回程航班", "i": "✈️", "b": "航班", "g": "", "a": "", "img": "spot_airport"}]}];
+const CHECKLIST = [{"cat": "📄 證件 & 財務", "items": ["台胞證（有效期內）", "中華民國護照（金門入出境備用）", "身分證（國內線登機）", "駕照（金門租車）", "信用卡（Visa/Master）", "人民幣現金（少量）", "支付寶／微信支付綁卡", "旅遊平安險／不便險"]}, {"cat": "📱 中國大陸使用", "items": ["高德地圖 App", "支付寶／微信 實名認證", "大陸可用 eSIM／漫遊", "LINE/Google 替代聯絡方式", "鼓浪嶼船票實名預約（1/31）", "鐘鼓索道購票方式確認", "訂房確認單（英迪格）", "緊急聯絡人清單"]}, {"cat": "💊 健康 & 醫藥", "items": ["個人藥品（慢性病）", "腸胃藥/止瀉藥", "感冒藥/退燒藥", "暈船藥（小三通）", "止痛藥", "OK繃", "口罩", "喉糖/潤喉藥"]}, {"cat": "👗 服裝 & 鞋類", "items": ["防風外套（金門冬季風大）", "洋蔥式內層衣物", "好走的步行鞋", "帽子/圍巾", "雨傘或輕便雨衣", "太陽眼鏡", "睡衣", "替換衣物 ×3"]}, {"cat": "🔌 3C & 旅行工具", "items": ["手機充電器", "行動電源（隨身，不可托運）", "充電線", "耳機", "相機/記憶卡", "轉接插頭（大陸多為兩扁/三扁）", "頸枕", "小背包"]}, {"cat": "🧴 盥洗 & 其他", "items": ["牙刷/牙膏", "保濕乳液", "防曬乳", "小容量洗沐", "衛生紙/濕紙巾", "行李鎖", "輕便購物袋（伴手禮）", "零食（候船時）"]}];
+const NOTES = [{"i": "🚗", "t": "1/29 自駕原則", "c": "尚義機場取車後一路往金城南側、翟山、水頭推進；晚餐陳堂蒔光位於金城鎮西海路一段、接近水頭，不需返回金城市中心，最後直接入住水頭民宿。"}, {"i": "✈️", "t": "航空", "c": "1/29 AE763 10:15-11:20（台中→金門）；2/1 AE770 18:45-19:40（金門→台中）。"}, {"i": "🔑", "t": "金門租車（冠城）", "c": "1/29 12:00 機場取車；1/30 水頭碼頭還車。去程船改為 14:30，還車與午餐可較從容，但仍應先向冠城確認接駁還車時間與集合地點。"}, {"i": "🏨", "t": "廈門住宿", "c": "廈門海港英迪格酒店（鷺江道 16 號）：1/30 15:00 後入住、2/1 12:00 前退房，共 2 晚。"}, {"i": "🏝️", "t": "1/31 鼓浪嶼決策原則", "c": "鼓浪嶼白天遊客需搭船上島，船票採實名預約。台胞證等非二代身分證旅客建議提早 45-60 分鐘抵碼頭。若無法取得約 08:50-09:30 的上午船票，就直接採用廈門本島方案，不去碼頭現場等待臨時票。", "warn": true}, {"i": "⛴️", "t": "船班銜接安全檢查", "c": "去程 14:30：建議 12:55-13:00 抵達水頭碼頭，最晚不晚於業者報到截止時間。<br>回程 15:30：預估約 16:00 抵水頭，距 AE770 18:45 起飛約 2 小時 45 分；即使通關耗時 30-45 分鐘仍安全。", "warn": true}, {"i": "🌊", "t": "冬季風浪", "c": "冬季風浪（或濃霧）可能造成船班與金門航班延誤，出發當日務必同步查看船班與航空動態。"}, {"i": "🗺️", "t": "地圖連結", "c": "金門地點提供 Google Maps；廈門地點同時提供 Google 與高德。Google 適合行前收藏，高德適合在中國大陸境內導航（大陸境內 Google 服務可能無法使用）。"}, {"i": "🍽️", "t": "中山路逛吃", "c": "1/30 晚不指定正餐店，看到喜歡再吃，採多樣少量、全家分食。1/31 午餐簡單吃，保留晚上海鮮自助食量。"}];
+const LIVE = {"flights": [{"no": "AE763", "airline": "華信航空", "from_": "RMQ", "to": "KNH", "fromName": "台中國際機場", "toName": "金門尚義機場", "date": "2027-01-29", "dep": "10:15", "arr": "11:20", "dir": "去程 ✈"}, {"no": "AE770", "airline": "華信航空", "from_": "KNH", "to": "RMQ", "fromName": "金門尚義機場", "toName": "台中國際機場", "date": "2027-02-01", "dep": "18:45", "arr": "19:40", "dir": "返程 🏠"}], "ferries": [{"no": "小三通 去程", "from_": "水頭", "to": "五通", "fromName": "金門水頭碼頭", "toName": "廈門五通客運碼頭", "date": "2027-01-30", "dep": "14:30", "arr": "15:00", "dir": "去程 ⛴"}, {"no": "小三通 回程", "from_": "五通", "to": "水頭", "fromName": "廈門五通客運碼頭", "toName": "金門水頭碼頭", "date": "2027-02-01", "dep": "15:30", "arr": "16:00", "dir": "返程 ⛴"}], "rates": [{"to": "CNY", "label": "人民幣", "hint": "廈門・鼓浪嶼", "symbol": "¥", "flag": "🇨🇳"}, {"to": "USD", "label": "美元", "hint": "參考", "symbol": "$", "flag": "🇺🇸"}], "cities": [{"name": "Taichung", "label": "台中", "flag": "🇹🇼", "days": "D1・D4", "lat": 24.1477, "lon": 120.6736}, {"name": "Kinmen", "label": "金門", "flag": "🏝️", "days": "D1-D2・D4", "lat": 24.4321, "lon": 118.3171}, {"name": "Xiamen", "label": "廈門", "flag": "🇨🇳", "days": "D2-D4", "lat": 24.4798, "lon": 118.0894}, {"name": "Gulangyu", "label": "鼓浪嶼", "flag": "🏝️", "days": "D3", "lat": 24.4467, "lon": 118.0636}], "autoRefreshMs": 600000};
+const SPOT_IMGS = {"spot_juguang": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNWEzMDAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOWE3MDQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+vPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuiOkuWFieaokzwvdGV4dD4KPC9zdmc+", "spot_zhaishan": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMmEyYTJhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNmE2YTdhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7impM8L3RleHQ+CjxyZWN0IHg9IjAiIHk9IjE2NiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIzNCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNCIvPgo8dGV4dCB4PSIxMDAiIHk9IjE4OCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIiBmaWxsPSIjRThDOTZBIiBmb250LXdlaWdodD0iYm9sZCI+57+f5bGx5Z2R6YGTPC90ZXh0Pgo8L3N2Zz4=", "spot_shuitou": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGEyYTAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOWE2YTIwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+Y77iPPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuawtOmgreiBmuiQvTwvdGV4dD4KPC9zdmc+", "spot_shanhou": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM2EyMDAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN2E2MDMwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+uPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuWxseWQjuawkeS/l+adkTwvdGV4dD4KPC9zdmc+", "spot_shishan": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMmEzYTJhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNWE3YTVhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn5KlPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPueNheWxseegsumZo+WcsDwvdGV4dD4KPC9zdmc+", "spot_ranch": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM2ExYTFhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGE0YTNhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn6WpPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuiJr+mHkeeJp+WgtDwvdGV4dD4KPC9zdmc+", "spot_ferry": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDAxYTRhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmE1YTlhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7im7TvuI88L3RleHQ+CjxyZWN0IHg9IjAiIHk9IjE2NiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIzNCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNCIvPgo8dGV4dCB4PSIxMDAiIHk9IjE4OCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIiBmaWxsPSIjRThDOTZBIiBmb250LXdlaWdodD0iYm9sZCI+5bCP5LiJ6YCa6Ii554+tPC90ZXh0Pgo8L3N2Zz4=", "spot_hotel": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWUxYTNlIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNmE1YWEwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+oPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuiLsei/quagvOmFkuW6lzwvdGV4dD4KPC9zdmc+", "spot_minsu": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGEzYTAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOWE4MDQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+hPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuiKseejmuawkeWuvzwvdGV4dD4KPC9zdmc+", "spot_zhongshan": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM2QxYTAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGI0NTEzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+uPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuS4reWxsei3rzwvdGV4dD4KPC9zdmc+", "spot_corner": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMmEzYTVhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNWE3YWFhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn5O4PC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuacgOe+jui9ieinkjwvdGV4dD4KPC9zdmc+", "spot_sunlight": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGEzYTAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYWE4YTMwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7im7DvuI88L3RleHQ+CjxyZWN0IHg9IjAiIHk9IjE2NiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIzNCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNCIvPgo8dGV4dCB4PSIxMDAiIHk9IjE4OCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIiBmaWxsPSIjRThDOTZBIiBmb250LXdlaWdodD0iYm9sZCI+5pel5YWJ5bKpPC90ZXh0Pgo8L3N2Zz4=", "spot_shuzhuang": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWEzYTJhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNGE4YTZhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4y6PC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuiPveiOiuiKseWckjwvdGV4dD4KPC9zdmc+", "spot_longtou": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM2EyYTAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGE2YTQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn42iPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPum+jemgrei3rzwvdGV4dD4KPC9zdmc+", "spot_botanic": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWEzYTFhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNWE4YTVhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4y1PC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuiQrOefs+akjeeJqeWckjwvdGV4dD4KPC9zdmc+", "spot_cable": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDAyODNhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWE2YThhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn5qhPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPumQmOm8k+e0oumBkzwvdGV4dD4KPC9zdmc+", "spot_shapowei": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMmExYTRhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjN2E1YWFhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn46oPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuaymeWdoeWwvjwvdGV4dD4KPC9zdmc+", "spot_nanputuo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGEyMDAwIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjYTA1YTIwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn5uVPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuWNl+aZrumZgOWvujwvdGV4dD4KPC9zdmc+", "spot_bashi": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjM2EyYTFhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOGE2YTRhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn5CfPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuWFq+W4guiAgeWfjjwvdGV4dD4KPC9zdmc+", "spot_seafood": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDAyYTRhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMWE2YTlhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn6aePC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuiIkuWPi+a1t+murjwvdGV4dD4KPC9zdmc+", "spot_airport": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWExYTRlIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjM2E0YWEwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7inIjvuI88L3RleHQ+CjxyZWN0IHg9IjAiIHk9IjE2NiIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIzNCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNCIvPgo8dGV4dCB4PSIxMDAiIHk9IjE4OCIgZm9udC1zaXplPSIxMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIiBmaWxsPSIjRThDOTZBIiBmb250LXdlaWdodD0iYm9sZCI+5qmf5aC0PC90ZXh0Pgo8L3N2Zz4=", "spot_car": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgMjAwIDIwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMmEyYTNhIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNWE2YThhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSJ1cmwoI2JnKSIgcng9IjEwIi8+CjxjaXJjbGUgY3g9IjEwMCIgY3k9Ijg1IiByPSI2NiIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMDYiLz4KPGNpcmNsZSBjeD0iMTAwIiBjeT0iODUiIHI9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4wOCIvPgo8dGV4dCB4PSIxMDAiIHk9IjEwOCIgZm9udC1zaXplPSI1MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNlcmlmIj7wn5qXPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSIxNjYiIHdpZHRoPSIyMDAiIGhlaWdodD0iMzQiIGZpbGw9ImJsYWNrIiBvcGFjaXR5PSIwLjQiLz4KPHRleHQgeD0iMTAwIiB5PSIxODgiIGZvbnQtc2l6ZT0iMTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuenn+i7ijwvdGV4dD4KPC9zdmc+"};
+const DAY_BANNERS = {"day01": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgODAwIDQ4MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFhM2E2ZSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRhN2ZiZiIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibXQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGE3ZmJmIiBzdG9wLW9wYWNpdHk9IjAuNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFhM2E2ZSIgc3RvcC1vcGFjaXR5PSIwLjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9InVybCgjc2t5KSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMzAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIxODciIGN5PSIxMjciIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzMjQiIGN5PSIyMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNTciLz48Y2lyY2xlIGN4PSI0NjEiIGN5PSI3NyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjU5OCIgY3k9IjE3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjczNSIgY3k9IjI3IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIxMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMDkiIGN5PSIyMjEiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzNDYiIGN5PSI3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjE3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjYyMCIgY3k9IjI0IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzU3IiBjeT0iMTIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iOTQiIGN5PSIyMTgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMzEiIGN5PSI3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjM2OCIgY3k9IjE2OCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUwNSIgY3k9IjIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjQyIiBjeT0iMTE4IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzc5IiBjeT0iMjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNjgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyNTMiIGN5PSIxNjUiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzOTAiIGN5PSIxOCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUyNyIgY3k9IjExNSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjY2NCIgY3k9IjIxMiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjEiIGN5PSI2NSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjEzOCIgY3k9IjE2MiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjI3NSIgY3k9IjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNDEyIiBjeT0iMTEyIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNTQ5IiBjeT0iMjA5IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjg2IiBjeT0iNjIiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjE1OSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPgo8Y2lyY2xlIGN4PSI2MjQuMCIgY3k9IjEwNS42IiByPSIzOCIgZmlsbD0iI0Y1RThDMCIgb3BhY2l0eT0iMC4zNSIvPgo8cG9seWdvbiBwb2ludHM9IjQwLjAsNDgwIDIwMC4wLDE4NCAzNjAuMCw0ODAiIGZpbGw9InVybCgjbXQpIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjQwLjAsNDgwIDQ0MC4wMDAwMDAwMDAwMDAwNiwxNDQgNjQwLjAsNDgwIiBmaWxsPSJ1cmwoI210KSIvPgo8cG9seWdvbiBwb2ludHM9IjQ4MC4wLDQ4MCA2NDAuMCwyMDQgODAwLDQ4MCIgZmlsbD0idXJsKCNtdCkiLz4KPHJlY3QgeD0iMCIgeT0iMzE0IiB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iIzFhM2E2ZSIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0wIDMyNCBRIDIwMC4wIDMwOSA0MDAuMCAzMjQgVCA4MDAgMzI0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTAgMzUyIFEgMjAwLjAgMzM3IDQwMC4wIDM1MiBUIDgwMCAzNTIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjEwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMCAzODAgUSAyMDAuMCAzNjUgNDAwLjAgMzgwIFQgODAwIDM4MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDgiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wIDQwOCBRIDIwMC4wIDM5MyA0MDAuMCA0MDggVCA4MDAgNDA4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4wNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNDUiLz4KPHRleHQgeD0iMjQiIHk9IjQ0MiIgZm9udC1zaXplPSIyOCIgZm9udC1mYW1pbHk9InNlcmlmIj7inIjvuI88L3RleHQ+Cjx0ZXh0IHg9IjY0IiB5PSI0NDQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuWPsOS4rSDihpIg6YeR6ZaAPC90ZXh0Pgo8dGV4dCB4PSI2NCIgeT0iNDY2IiBmb250LXNpemU9IjEyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0icmdiYSgyMzIsMjAxLDEwNiwwLjYpIiBsZXR0ZXItc3BhY2luZz0iMiI+REFZMDE8L3RleHQ+Cjwvc3ZnPg==", "day02": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgODAwIDQ4MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwMmUzZSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFhN2E5ZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibXQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMWE3YTllIiBzdG9wLW9wYWNpdHk9IjAuNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwMmUzZSIgc3RvcC1vcGFjaXR5PSIwLjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9InVybCgjc2t5KSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMzAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIxODciIGN5PSIxMjciIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzMjQiIGN5PSIyMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNTciLz48Y2lyY2xlIGN4PSI0NjEiIGN5PSI3NyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjU5OCIgY3k9IjE3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjczNSIgY3k9IjI3IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIxMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMDkiIGN5PSIyMjEiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzNDYiIGN5PSI3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjE3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjYyMCIgY3k9IjI0IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzU3IiBjeT0iMTIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iOTQiIGN5PSIyMTgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMzEiIGN5PSI3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjM2OCIgY3k9IjE2OCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUwNSIgY3k9IjIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjQyIiBjeT0iMTE4IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzc5IiBjeT0iMjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNjgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyNTMiIGN5PSIxNjUiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzOTAiIGN5PSIxOCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUyNyIgY3k9IjExNSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjY2NCIgY3k9IjIxMiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjEiIGN5PSI2NSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjEzOCIgY3k9IjE2MiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjI3NSIgY3k9IjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNDEyIiBjeT0iMTEyIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNTQ5IiBjeT0iMjA5IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjg2IiBjeT0iNjIiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjE1OSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPgo8Y2lyY2xlIGN4PSI2MjQuMCIgY3k9IjEwNS42IiByPSIzOCIgZmlsbD0iI0Y1RThDMCIgb3BhY2l0eT0iMC4zNSIvPgo8cG9seWdvbiBwb2ludHM9IjQwLjAsNDgwIDIwMC4wLDE4NCAzNjAuMCw0ODAiIGZpbGw9InVybCgjbXQpIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjQwLjAsNDgwIDQ0MC4wMDAwMDAwMDAwMDAwNiwxNDQgNjQwLjAsNDgwIiBmaWxsPSJ1cmwoI210KSIvPgo8cG9seWdvbiBwb2ludHM9IjQ4MC4wLDQ4MCA2NDAuMCwyMDQgODAwLDQ4MCIgZmlsbD0idXJsKCNtdCkiLz4KPHJlY3QgeD0iMCIgeT0iMzE0IiB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iIzAwMmUzZSIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0wIDMyNCBRIDIwMC4wIDMwOSA0MDAuMCAzMjQgVCA4MDAgMzI0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTAgMzUyIFEgMjAwLjAgMzM3IDQwMC4wIDM1MiBUIDgwMCAzNTIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjEwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMCAzODAgUSAyMDAuMCAzNjUgNDAwLjAgMzgwIFQgODAwIDM4MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDgiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wIDQwOCBRIDIwMC4wIDM5MyA0MDAuMCA0MDggVCA4MDAgNDA4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4wNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNDUiLz4KPHRleHQgeD0iMjQiIHk9IjQ0MiIgZm9udC1zaXplPSIyOCIgZm9udC1mYW1pbHk9InNlcmlmIj7im7TvuI88L3RleHQ+Cjx0ZXh0IHg9IjY0IiB5PSI0NDQiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtZmFtaWx5PSJzZXJpZiIgZmlsbD0iI0U4Qzk2QSIgZm9udC13ZWlnaHQ9ImJvbGQiPuWwj+S4iemAmiDihpIg5buI6ZaAPC90ZXh0Pgo8dGV4dCB4PSI2NCIgeT0iNDY2IiBmb250LXNpemU9IjEyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0icmdiYSgyMzIsMjAxLDEwNiwwLjYpIiBsZXR0ZXItc3BhY2luZz0iMiI+REFZMDI8L3RleHQ+Cjwvc3ZnPg==", "day03": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgODAwIDQ4MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzFhMmUxYSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRhN2E0YSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibXQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGE3YTRhIiBzdG9wLW9wYWNpdHk9IjAuNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFhMmUxYSIgc3RvcC1vcGFjaXR5PSIwLjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9InVybCgjc2t5KSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMzAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIxODciIGN5PSIxMjciIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzMjQiIGN5PSIyMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNTciLz48Y2lyY2xlIGN4PSI0NjEiIGN5PSI3NyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjU5OCIgY3k9IjE3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjczNSIgY3k9IjI3IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIxMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMDkiIGN5PSIyMjEiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzNDYiIGN5PSI3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjE3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjYyMCIgY3k9IjI0IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzU3IiBjeT0iMTIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iOTQiIGN5PSIyMTgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMzEiIGN5PSI3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjM2OCIgY3k9IjE2OCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUwNSIgY3k9IjIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjQyIiBjeT0iMTE4IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzc5IiBjeT0iMjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNjgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyNTMiIGN5PSIxNjUiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzOTAiIGN5PSIxOCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUyNyIgY3k9IjExNSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjY2NCIgY3k9IjIxMiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjEiIGN5PSI2NSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjEzOCIgY3k9IjE2MiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjI3NSIgY3k9IjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNDEyIiBjeT0iMTEyIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNTQ5IiBjeT0iMjA5IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjg2IiBjeT0iNjIiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjE1OSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPgo8Y2lyY2xlIGN4PSI2MjQuMCIgY3k9IjEwNS42IiByPSIzOCIgZmlsbD0iI0Y1RThDMCIgb3BhY2l0eT0iMC4zNSIvPgo8cG9seWdvbiBwb2ludHM9IjQwLjAsNDgwIDIwMC4wLDE4NCAzNjAuMCw0ODAiIGZpbGw9InVybCgjbXQpIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjQwLjAsNDgwIDQ0MC4wMDAwMDAwMDAwMDAwNiwxNDQgNjQwLjAsNDgwIiBmaWxsPSJ1cmwoI210KSIvPgo8cG9seWdvbiBwb2ludHM9IjQ4MC4wLDQ4MCA2NDAuMCwyMDQgODAwLDQ4MCIgZmlsbD0idXJsKCNtdCkiLz4KPHJlY3QgeD0iMCIgeT0iMzE0IiB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iIzFhMmUxYSIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0wIDMyNCBRIDIwMC4wIDMwOSA0MDAuMCAzMjQgVCA4MDAgMzI0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTAgMzUyIFEgMjAwLjAgMzM3IDQwMC4wIDM1MiBUIDgwMCAzNTIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjEwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMCAzODAgUSAyMDAuMCAzNjUgNDAwLjAgMzgwIFQgODAwIDM4MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDgiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wIDQwOCBRIDIwMC4wIDM5MyA0MDAuMCA0MDggVCA4MDAgNDA4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4wNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNDUiLz4KPHRleHQgeD0iMjQiIHk9IjQ0MiIgZm9udC1zaXplPSIyOCIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+d77iPPC90ZXh0Pgo8dGV4dCB4PSI2NCIgeT0iNDQ0IiBmb250LXNpemU9IjIwIiBmb250LWZhbWlseT0ic2VyaWYiIGZpbGw9IiNFOEM5NkEiIGZvbnQtd2VpZ2h0PSJib2xkIj7pvJPmtarltrwgLyDlu4jploDmnKzls7Y8L3RleHQ+Cjx0ZXh0IHg9IjY0IiB5PSI0NjYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSJyZ2JhKDIzMiwyMDEsMTA2LDAuNikiIGxldHRlci1zcGFjaW5nPSIyIj5EQVkwMzwvdGV4dD4KPC9zdmc+", "day04": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgODAwIDQ4MCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzNlMWExYSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzllNGE0YSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0ibXQiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjOWU0YTRhIiBzdG9wLW9wYWNpdHk9IjAuNiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzNlMWExYSIgc3RvcC1vcGFjaXR5PSIwLjkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0ODAiIGZpbGw9InVybCgjc2t5KSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iMzAiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIxODciIGN5PSIxMjciIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzMjQiIGN5PSIyMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNTciLz48Y2lyY2xlIGN4PSI0NjEiIGN5PSI3NyIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjU5OCIgY3k9IjE3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjczNSIgY3k9IjI3IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNzIiIGN5PSIxMjQiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMDkiIGN5PSIyMjEiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzNDYiIGN5PSI3NCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjQ4MyIgY3k9IjE3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjYyMCIgY3k9IjI0IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzU3IiBjeT0iMTIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iOTQiIGN5PSIyMTgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyMzEiIGN5PSI3MSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjM2OCIgY3k9IjE2OCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUwNSIgY3k9IjIxIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjQyIiBjeT0iMTE4IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNzc5IiBjeT0iMjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iMTE2IiBjeT0iNjgiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuMzAiLz48Y2lyY2xlIGN4PSIyNTMiIGN5PSIxNjUiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIzOTAiIGN5PSIxOCIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjUyNyIgY3k9IjExNSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjY2NCIgY3k9IjIxMiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC40MyIvPjxjaXJjbGUgY3g9IjEiIGN5PSI2NSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPjxjaXJjbGUgY3g9IjEzOCIgY3k9IjE2MiIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC4zMCIvPjxjaXJjbGUgY3g9IjI3NSIgY3k9IjE1IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjQzIi8+PGNpcmNsZSBjeD0iNDEyIiBjeT0iMTEyIiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjU3Ii8+PGNpcmNsZSBjeD0iNTQ5IiBjeT0iMjA5IiByPSIxLjUiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMwIi8+PGNpcmNsZSBjeD0iNjg2IiBjeT0iNjIiIHI9IjEuNSIgZmlsbD0id2hpdGUiIG9wYWNpdHk9IjAuNDMiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjE1OSIgcj0iMS41IiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC41NyIvPgo8Y2lyY2xlIGN4PSI2MjQuMCIgY3k9IjEwNS42IiByPSIzOCIgZmlsbD0iI0Y1RThDMCIgb3BhY2l0eT0iMC4zNSIvPgo8cG9seWdvbiBwb2ludHM9IjQwLjAsNDgwIDIwMC4wLDE4NCAzNjAuMCw0ODAiIGZpbGw9InVybCgjbXQpIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjQwLjAsNDgwIDQ0MC4wMDAwMDAwMDAwMDAwNiwxNDQgNjQwLjAsNDgwIiBmaWxsPSJ1cmwoI210KSIvPgo8cG9seWdvbiBwb2ludHM9IjQ4MC4wLDQ4MCA2NDAuMCwyMDQgODAwLDQ4MCIgZmlsbD0idXJsKCNtdCkiLz4KPHJlY3QgeD0iMCIgeT0iMzE0IiB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ4MCIgZmlsbD0iIzNlMWExYSIgb3BhY2l0eT0iMC41NSIvPjxwYXRoIGQ9Ik0wIDMyNCBRIDIwMC4wIDMwOSA0MDAuMCAzMjQgVCA4MDAgMzI0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4xMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTAgMzUyIFEgMjAwLjAgMzM3IDQwMC4wIDM1MiBUIDgwMCAzNTIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1vcGFjaXR5PSIwLjEwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMCAzODAgUSAyMDAuMCAzNjUgNDAwLjAgMzgwIFQgODAwIDM4MCIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDgiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik0wIDQwOCBRIDIwMC4wIDM5MyA0MDAuMCA0MDggVCA4MDAgNDA4IiBzdHJva2U9IndoaXRlIiBzdHJva2Utb3BhY2l0eT0iMC4wNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MCIgZmlsbD0iYmxhY2siIG9wYWNpdHk9IjAuNDUiLz4KPHRleHQgeD0iMjQiIHk9IjQ0MiIgZm9udC1zaXplPSIyOCIgZm9udC1mYW1pbHk9InNlcmlmIj7wn4+gPC90ZXh0Pgo8dGV4dCB4PSI2NCIgeT0iNDQ0IiBmb250LXNpemU9IjIwIiBmb250LWZhbWlseT0ic2VyaWYiIGZpbGw9IiNFOEM5NkEiIGZvbnQtd2VpZ2h0PSJib2xkIj7lu4jploAg4oaSIOmHkemWgCDihpIg5Y+w5LitPC90ZXh0Pgo8dGV4dCB4PSI2NCIgeT0iNDY2IiBmb250LXNpemU9IjEyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZmlsbD0icmdiYSgyMzIsMjAxLDEwNiwwLjYpIiBsZXR0ZXItc3BhY2luZz0iMiI+REFZMDQ8L3RleHQ+Cjwvc3ZnPg=="};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gUrl = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+const aUrl = q => 'https://uri.amap.com/search?keyword=' + encodeURIComponent(q) + '&view=map&callnative=0';
+const TRIP_START = new Date('2027-01-29T08:45:00+08:00');
+const TRIP_END = new Date('2027-02-01T19:40:00+08:00');
+
+/* ---------- Tabs ---------- */
+function showTab(i){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') == i));
+  document.querySelectorAll('.tab-panel').forEach((p, k) => p.classList.toggle('active', k == i));
+  $('content').scrollTop = 0;
+  if (i == 5) loadLive();
+}
+window.showTab = showTab;
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(parseInt(b.getAttribute('data-tab')))));
+
+/* ---------- Countdown ---------- */
+function renderCountdown(){
+  const now = new Date();
+  const day = 86400000;
+  if (now < TRIP_START){
+    $('cdLabel').textContent = '距出發';
+    $('cdDays').textContent = Math.ceil((TRIP_START - now) / day);
+  } else if (now <= TRIP_END){
+    $('cdLabel').textContent = '旅程第';
+    $('cdDays').textContent = Math.floor((now - TRIP_START) / day) + 1;
+  } else {
+    $('cdLabel').textContent = '已返台';
+    $('cdDays').textContent = Math.floor((now - TRIP_END) / day);
+  }
+}
+renderCountdown();
+setInterval(renderCountdown, 60000);
+
+/* ---------- Tab 0 Overview ---------- */
+function renderOverview(){
+  let h = '<div class="card hl"><h3>⭐ 醒目重點</h3><p>去程小三通：<b>1/30 14:30</b> 水頭開船<br>回程小三通：<b>2/1 15:30</b> 五通開船<br>兩段船班皆預留約 90 分鐘報到通關；2/1 抵金門後直接前往機場銜接 <b>AE770</b>。</p></div>';
+  h += '<div class="sec-title">🗓️ 每日一覽</div><div class="card">';
+  DAYS.forEach((d, i) => {
+    h += '<div class="ov-row" onclick="gotoDay(' + i + ')">'
+       + '<div class="ov-day">' + esc(d.num.replace('DAY ','D')) + '<b>' + esc(d.date.slice(5,10)) + '</b></div>'
+       + '<div class="ov-info"><h4>' + d.flag + ' ' + esc(d.title) + '</h4><p>🏨 ' + esc(d.hotel) + '</p></div></div>';
+  });
+  h += '</div>';
+  h += '<div class="sec-title">🧭 交通一覽</div><div class="card">'
+     + '<div class="fs-row"><span>✈️ AE763 台中→金門</span><span class="cd-pill">1/29 10:15</span></div>'
+     + '<div class="fs-row"><span>🚗 冠城租車 VIOS</span><span class="cd-pill">1/29–1/30</span></div>'
+     + '<div class="fs-row"><span>⛴️ 水頭→五通</span><span class="cd-pill">1/30 14:30</span></div>'
+     + '<div class="fs-row"><span>⛴️ 五通→水頭</span><span class="cd-pill">2/1 15:30</span></div>'
+     + '<div class="fs-row"><span>✈️ AE770 金門→台中</span><span class="cd-pill">2/1 18:45</span></div></div>';
+  h += '<p class="muted">點選任一天即可跳到該日詳細行程。廈門地點附 Google＋高德兩組地圖連結。</p>';
+  $('tab0').innerHTML = h;
+}
+window.gotoDay = function(i){
+  showTab(3);
+  setTimeout(() => { const el = $('day' + i); if (el) el.scrollIntoView({behavior:'smooth'}); setChip(i); }, 60);
+};
+
+/* ---------- Tab 1 Flights & Ferries ---------- */
+function transCard(f, ferry){
+  return '<div class="flight-card' + (ferry ? ' ferry' : '') + '">'
+    + '<div class="fc-head"><span>' + esc(f.dir) + '</span><span>' + esc(f.date) + '</span></div>'
+    + '<div class="fc-route">'
+    + '<div class="fc-pt"><b>' + esc(f.from_) + '</b><small>' + esc(f.fromName) + '</small><div class="tm">' + esc(f.dep) + '</div></div>'
+    + '<div class="fc-line"><span>' + (ferry ? '⛴️' : '✈️') + '</span></div>'
+    + '<div class="fc-pt"><b>' + esc(f.to) + '</b><small>' + esc(f.toName) + '</small><div class="tm">' + esc(f.arr) + '</div></div>'
+    + '</div>'
+    + '<div class="fc-foot"><span>' + esc(f.no) + (f.airline ? '｜' + esc(f.airline) : '') + '</span><span>' + (ferry ? '報到約 90 分鐘前' : '報到 60 分鐘前') + '</span></div>'
+    + '</div>';
+}
+function renderFlights(){
+  let h = '<div class="sec-title">✈️ 航班（華信航空）</div>';
+  LIVE.flights.forEach(f => h += transCard(f, false));
+  h += '<div class="sec-title">⛴️ 小三通船班</div>';
+  LIVE.ferries.forEach(f => h += transCard(f, true));
+  h += '<div class="card"><p class="muted">🚗 金門租車：冠城租車 Toyota VIOS 五人座｜1/29 12:00 尚義機場取車｜1/30 約 12:25 還車後搭接駁車至水頭碼頭。<br>⚠️ 冬季風浪或濃霧可能影響船班與金門航班，出發當日請同步確認。</p></div>';
+  $('tab1').innerHTML = h;
+}
+
+/* ---------- Tab 2 Checklist ---------- */
+const CL_KEY = 'kmxm2027_checklist';
+let checkState = {};
+try { checkState = JSON.parse(localStorage.getItem(CL_KEY) || '{}') || {}; } catch(e) { checkState = {}; }
+function saveCheckState(){ try { localStorage.setItem(CL_KEY, JSON.stringify(checkState)); } catch(e) {} }
+function recalcProgress(){
+  let total = 0, done = 0;
+  CHECKLIST.forEach(c => c.items.forEach(it => { total++; if (checkState[c.cat + '::' + it]) done++; }));
+  const pct = total ? Math.round(done * 100 / total) : 0;
+  $('clBar').style.width = pct + '%';
+  $('clTxt').textContent = '已完成 ' + done + ' / ' + total + '（' + pct + '%）';
+}
+window.toggleItemEl = function(el){
+  const ci = parseInt(el.getAttribute('data-ci'));
+  const ii = parseInt(el.getAttribute('data-ii'));
+  if (isNaN(ci) || isNaN(ii)) return;
+  const key = CHECKLIST[ci].cat + '::' + CHECKLIST[ci].items[ii];
+  checkState[key] = !checkState[key];
+  el.classList.toggle('checked', !!checkState[key]);
+  saveCheckState();
+  recalcProgress();
+};
+window.resetChecklist = function(){
+  checkState = {}; saveCheckState(); renderChecklist();
+};
+function renderChecklist(){
+  let h = '<div class="progress-wrap"><div class="progress"><i id="clBar"></i></div>'
+        + '<div class="progress-txt"><span id="clTxt"></span><button onclick="resetChecklist()">全部重設</button></div></div>';
+  CHECKLIST.forEach((c, ci) => {
+    h += '<div class="card"><div class="cl-cat">' + esc(c.cat) + '</div>';
+    c.items.forEach((item, ii) => {
+      const checked = !!checkState[c.cat + '::' + item];
+      h += '<div class="cl-item ' + (checked ? 'checked' : '') + '" '
+         + 'data-ci="' + ci + '" data-ii="' + ii + '" '
+         + 'onclick="toggleItemEl(this)">'
+         + '<div class="cl-checkbox"></div>'
+         + '<div class="cl-label">' + esc(item) + '</div>'
+         + '</div>';
+    });
+    h += '</div>';
+  });
+  $('tab2').innerHTML = h;
+  recalcProgress();
+}
+
+/* ---------- Tab 3 Daily ---------- */
+let plan3 = 'A';
+try { plan3 = localStorage.getItem('kmxm2027_plan') || 'A'; } catch(e) {}
+function spotHtml(s){
+  const imgSrc = s.img ? SPOT_IMGS[s.img] : null;
+  const imgHtml = imgSrc
+    ? '<div class="spot-img-wrap"><img src="' + imgSrc + '" alt="' + esc(s.n) + '" loading="lazy"></div>'
+    : '<div class="spot-img-wrap"><div class="spot-img-placeholder">' + s.i + '</div></div>';
+  let foot = '';
+  if (s.b) foot += '<span class="spot-badge b-' + esc(s.b) + '">' + esc(s.b) + '</span>';
+  if (s.g) foot += '<a class="map-btn map-g" href="' + gUrl(s.g) + '" target="_blank" rel="noopener">📍 Google</a>';
+  if (s.a) foot += '<a class="map-btn map-a" href="' + aUrl(s.a) + '" target="_blank" rel="noopener">🧭 高德</a>';
+  return '<div class="spot-item">' + imgHtml
+    + '<div class="spot-info"><div class="spot-time">' + esc(s.t) + '</div>'
+    + '<div class="spot-name">' + esc(s.n) + '</div>'
+    + (s.d ? '<div class="spot-desc">' + esc(s.d) + '</div>' : '')
+    + (foot ? '<div class="spot-foot">' + foot + '</div>' : '')
+    + '</div></div>';
+}
+window.setPlan = function(p){
+  plan3 = p;
+  try { localStorage.setItem('kmxm2027_plan', p); } catch(e) {}
+  renderDays();
+  const el = $('day2'); if (el) el.scrollIntoView();
+};
+function setChip(i){ document.querySelectorAll('.day-chip').forEach((c, k) => c.classList.toggle('active', k == i)); }
+window.chipGo = function(i){ setChip(i); const el = $('day' + i); if (el) el.scrollIntoView({behavior:'smooth'}); };
+function renderDays(){
+  let h = '<div class="day-chips">';
+  DAYS.forEach((d, i) => h += '<button class="day-chip' + (i == 0 ? ' active' : '') + '" onclick="chipGo(' + i + ')">' + esc(d.num) + ' ' + esc(d.date.slice(5,10)) + '</button>');
+  h += '</div>';
+  DAYS.forEach((d, i) => {
+    h += '<div class="day-card" id="day' + i + '">'
+       + '<div class="day-hero-img-wrap"><img src="' + DAY_BANNERS[d.banner] + '" alt="' + esc(d.title) + '">'
+       + '<div class="day-hero-overlay"><div><div class="day-card-num">' + esc(d.num) + '</div><div class="day-card-date">' + esc(d.date) + '</div></div>'
+       + '<div class="day-flag">' + d.flag + '</div></div></div>'
+       + '<div class="day-card-title">' + esc(d.title) + '</div>';
+    let spots = d.spots;
+    if (d.plans){
+      h += '<div class="plan-note">' + d.note + '</div>'
+         + '<div class="plan-switch">'
+         + '<button class="' + (plan3 == 'A' ? 'active' : '') + '" onclick="setPlan(\'A\')">🏝️ 方案 A 鼓浪嶼</button>'
+         + '<button class="' + (plan3 == 'B' ? 'active' : '') + '" onclick="setPlan(\'B\')">🌵 方案 B 廈門本島</button>'
+         + '</div>';
+      spots = d.plans[plan3];
+    }
+    h += '<div class="spot-cards">' + spots.map(spotHtml).join('') + '</div>';
+    if (d.snacks){
+      h += '<div class="snack-box"><h5>🏮 1/30 中山路推薦小吃｜看到喜歡再吃，不用全部打卡</h5>';
+      d.snacks.forEach((s, k) => {
+        h += '<div class="snack"><span>' + s.i + '</span><div style="flex:1"><span class="n">' + (k + 1) + '. ' + esc(s.n) + '</span><br><span class="d">' + esc(s.d) + '</span></div>'
+           + '<div style="display:flex;gap:4px;flex-shrink:0"><a class="map-btn map-g" href="' + gUrl(s.q) + '" target="_blank" rel="noopener">G</a>'
+           + '<a class="map-btn map-a" href="' + aUrl(s.q) + '" target="_blank" rel="noopener">高德</a></div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="day-meals-hotel">' + d.meals.map(m => '<span class="chip">🍴 ' + esc(m) + '</span>').join('')
+       + '<span class="chip hotel">🏨 ' + esc(d.hotel) + '</span></div></div>';
+  });
+  $('tab3').innerHTML = h;
+}
+
+/* ---------- Tab 4 Notes ---------- */
+function renderNotes(){
+  let h = '<div class="sec-title">📌 訂單與執行提醒</div>';
+  NOTES.forEach(n => {
+    h += '<div class="card note-card' + (n.warn ? ' warn' : '') + '"><div class="ni">' + n.i + '</div><div><h4>' + esc(n.t) + '</h4><p>' + n.c + '</p></div></div>';
+  });
+  $('tab4').innerHTML = h;
+}
+
+/* ---------- Tab 5 Live (v2：多來源備援＋即時航班追蹤) ---------- */
+const WX_EMOJI = c => c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌧️' : c <= 86 ? '🌨️' : '⛈️';
+const WWO_EMOJI = c => { c = parseInt(c); return c === 113 ? '☀️' : c === 116 ? '🌤️' : (c === 119 || c === 122) ? '☁️' : (c === 143 || c === 248 || c === 260) ? '🌫️' : c >= 386 ? '⛈️' : (c >= 179 && c <= 230) || (c >= 323 && c <= 377 && c !== 353 && c !== 356 && c !== 359) ? '🌨️' : '🌧️'; };
+const WEEKDAY_ZH = ['日','一','二','三','四','五','六'];
+const ICAO = { AE: 'MDA' };
+let liveLoaded = 0, apiFail = 0, apiOk = 0;
+
+async function getJSON(url, ms){
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), ms || 8000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); apiOk++; return j;
+  } catch(e) { apiFail++; throw e; } finally { clearTimeout(t); }
+}
+async function firstOk(tasks){
+  for (const t of tasks){ try { return await t(); } catch(e) {} }
+  throw new Error('all sources failed');
+}
+
+function renderLiveShell(){
+  let h = '<div class="live-head"><span id="liveTime">尚未更新</span><button onclick="loadLive(true)">🔄 重新整理</button></div>';
+  h += '<div id="blockedBox"></div>';
+  h += '<div class="sec-title">🌤️ 天氣（3 天預報）</div><div class="wx-grid" id="wxGrid">'
+     + LIVE.cities.map((c, i) => '<div class="wc" id="wc' + i + '"><div class="wc-top"><span>' + c.flag + ' ' + esc(c.label) + '</span><span>' + esc(c.days) + '</span></div><div class="wc-sub">載入中…</div></div>').join('')
+     + '</div>';
+  h += '<div class="sec-title">💱 匯率（以台幣計）</div><div class="card" id="rateBox"><p class="muted">載入中…</p></div>';
+  h += '<div class="sec-title">🛰️ 即時航班追蹤</div><div class="card" id="trackBox"></div>';
+  h += '<div class="sec-title">🛫 航班／船班倒數</div><div class="card" id="fsBox"></div>';
+  h += '<div class="sec-title">🔗 官方查詢備用</div><div class="card">'
+     + '<div class="fs-row"><span>🌦️ 中央氣象署｜金門縣</span><a href="https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=09020" target="_blank" rel="noopener">開啟 ›</a></div>'
+     + '<div class="fs-row"><span>🌦️ 廈門天氣</span><a href="https://www.google.com/search?q=' + encodeURIComponent('廈門天氣') + '" target="_blank" rel="noopener">開啟 ›</a></div>'
+     + '<div class="fs-row"><span>💱 台灣銀行牌告匯率</span><a href="https://rate.bot.com.tw/xrt?Lang=zh-TW" target="_blank" rel="noopener">開啟 ›</a></div>'
+     + '<div class="fs-row"><span>⛴️ 小三通船班動態</span><a href="https://www.google.com/search?q=' + encodeURIComponent('金門 小三通 船班 今日 動態') + '" target="_blank" rel="noopener">開啟 ›</a></div>'
+     + '</div>';
+  h += '<p class="muted">資料來源（皆免費、免金鑰，自動備援）：天氣 Open-Meteo → wttr.in；匯率 open.er-api.com → Currency-API（jsDelivr／Cloudflare）；航班 adsb.lol → airplanes.live（ADS-B 即時位置）。每 10 分鐘自動更新，航班追蹤中每 60 秒更新。</p>';
+  $('tab5').innerHTML = h;
+  renderFlightStatus();
+  renderTrackShell();
+}
+
+/* --- 天氣：Open-Meteo → wttr.in --- */
+function wxBox(c, now, rows, src){
+  return '<div class="wc-top"><span>' + c.flag + ' ' + esc(c.label) + '</span><span>' + esc(c.days) + '</span></div>'
+    + '<div class="wc-now">' + now.t + '° <small>' + now.e + '</small></div>'
+    + '<div class="wc-sub">風速 ' + now.w + ' km/h・' + src + '</div>'
+    + rows.map(r => '<div class="wc-forecast-row"><span class="wf-day">(' + r.d + ')</span><span class="wf-icon">' + r.e + '</span><span class="wf-range">' + r.lo + '°~' + r.hi + '°</span></div>').join('');
+}
+async function wxOpenMeteo(c){
+  const j = await getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon
+    + '&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min&forecast_days=4&timezone=Asia%2FTaipei');
+  const cw = j.current_weather, d = j.daily;
+  return wxBox(c, { t: Math.round(cw.temperature), e: WX_EMOJI(cw.weathercode), w: Math.round(cw.windspeed) },
+    [0,1,2].map(k => ({ d: WEEKDAY_ZH[new Date(d.time[k] + 'T00:00:00').getDay()], e: WX_EMOJI(d.weathercode[k]),
+      lo: Math.round(d.temperature_2m_min[k]), hi: Math.round(d.temperature_2m_max[k]) })), 'Open-Meteo');
+}
+async function wxWttr(c){
+  const j = await getJSON('https://wttr.in/' + c.lat + ',' + c.lon + '?format=j1');
+  const cc = j.current_condition[0];
+  return wxBox(c, { t: cc.temp_C, e: WWO_EMOJI(cc.weatherCode), w: cc.windspeedKmph },
+    j.weather.slice(0,3).map(w => ({ d: WEEKDAY_ZH[new Date(w.date + 'T00:00:00').getDay()],
+      e: WWO_EMOJI((w.hourly[4] || w.hourly[0]).weatherCode), lo: w.mintempC, hi: w.maxtempC })), 'wttr.in');
+}
+async function loadWeather(){
+  await Promise.all(LIVE.cities.map(async (c, i) => {
+    const box = $('wc' + i);
+    try { box.innerHTML = await firstOk([() => wxOpenMeteo(c), () => wxWttr(c)]); }
+    catch(e) { box.querySelector('.wc-sub').textContent = '⚠️ 無法取得天氣'; }
+  }));
+}
+
+/* --- 匯率：open.er-api → Currency-API (jsDelivr / Cloudflare) --- */
+let rateCache = null;
+async function rateErApi(){
+  const j = await getJSON('https://open.er-api.com/v6/latest/TWD');
+  if (j.result !== 'success') throw 0;
+  return { rates: { CNY: j.rates.CNY, USD: j.rates.USD }, time: j.time_last_update_utc, src: 'open.er-api.com' };
+}
+async function rateCurrencyApi(url){
+  const j = await getJSON(url);
+  return { rates: { CNY: j.twd.cny, USD: j.twd.usd }, time: j.date, src: 'Currency-API' };
+}
+async function loadRates(){
+  const box = $('rateBox');
+  try {
+    const r = await firstOk([
+      rateErApi,
+      () => rateCurrencyApi('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.min.json'),
+      () => rateCurrencyApi('https://latest.currency-api.pages.dev/v1/currencies/twd.min.json')
+    ]);
+    rateCache = r.rates;
+    let h = '';
+    LIVE.rates.forEach(x => {
+      const v = r.rates[x.to]; if (!v) return;
+      h += '<div class="rate-row"><span class="rf">' + x.flag + '</span><div><b>' + esc(x.label) + ' ' + esc(x.to) + '</b><br><span class="muted">' + esc(x.hint) + '</span></div>'
+         + '<div class="rv"><b>1 ' + x.symbol + ' = ' + (1 / v).toFixed(2) + ' 元</b><small>1,000 台幣 ≈ ' + x.symbol + (1000 * v).toFixed(1) + '</small></div></div>';
+    });
+    h += '<div class="calc"><span>¥</span><input id="cnyIn" type="number" inputmode="decimal" placeholder="輸入人民幣金額" oninput="calcCny()"><span id="cnyOut" style="min-width:90px;text-align:right">＝ 台幣 0</span></div>';
+    h += '<p class="muted" style="margin-top:6px">來源：' + esc(r.src) + '｜更新：' + esc(r.time || '') + '</p>';
+    box.innerHTML = h;
+  } catch(e) {
+    box.innerHTML = '<p class="muted">⚠️ 無法取得匯率，請點下方「台灣銀行牌告匯率」。</p>';
+  }
+}
+window.calcCny = function(){
+  const v = parseFloat($('cnyIn').value) || 0;
+  const r = rateCache && rateCache.CNY ? v / rateCache.CNY : 0;
+  $('cnyOut').textContent = '＝ 台幣 ' + Math.round(r).toLocaleString();
+};
+
+/* --- 即時航班追蹤：adsb.lol → airplanes.live --- */
+const callsignOf = no => (ICAO[no.slice(0,2)] || no.slice(0,2)) + no.slice(2);
+function renderTrackShell(){
+  let h = '';
+  LIVE.flights.forEach((f, i) => {
+    const cs = callsignOf(f.no);
+    h += '<div class="trk" id="trk' + i + '">'
+       + '<div class="fs-row" style="border:none;padding-bottom:4px"><div><b>' + esc(f.no) + '</b>（呼號 ' + cs + '）<br><span class="muted">' + esc(f.date) + ' ' + esc(f.dep) + ' ' + esc(f.from_) + '→' + esc(f.to) + '</span></div>'
+       + '<button class="trk-btn" onclick="trackFlight(' + i + ')">📡 查即時位置</button></div>'
+       + '<div class="trk-out muted" id="trkOut' + i + '">點按鈕查詢；起飛前後 30 分鐘內會自動每 60 秒更新。</div>'
+       + '<div class="trk-links"><a href="https://www.flightradar24.com/data/flights/' + f.no.toLowerCase() + '" target="_blank" rel="noopener">Flightradar24 ›</a>'
+       + '<a href="https://www.flightaware.com/live/flight/' + cs + '" target="_blank" rel="noopener">FlightAware ›</a>'
+       + '<a href="https://globe.adsb.lol/?callsign=' + cs + '" target="_blank" rel="noopener">ADS-B 地圖 ›</a></div>'
+       + '</div>';
+  });
+  $('trackBox').innerHTML = h;
+}
+async function adsbBy(base, cs){
+  const j = await getJSON(base + cs, 8000);
+  const ac = (j.ac || []).find(a => (a.flight || '').trim().toUpperCase() === cs);
+  return { ac: ac || null, src: base.indexOf('adsb.lol') > -1 ? 'adsb.lol' : 'airplanes.live' };
+}
+window.trackFlight = async function(i){
+  const f = LIVE.flights[i], cs = callsignOf(f.no), out = $('trkOut' + i);
+  out.textContent = '查詢中…';
+  try {
+    const r = await firstOk([
+      () => adsbBy('https://api.adsb.lol/v2/callsign/', cs),
+      () => adsbBy('https://api.airplanes.live/v2/callsign/', cs)
+    ]);
+    if (!r.ac){
+      const dep = new Date(f.date + 'T' + f.dep + ':00+08:00');
+      const diffMin = Math.round((dep - new Date()) / 60000);
+      out.innerHTML = '🛬 目前 <b>未偵測到飛行中</b>（' + (diffMin > 0 ? '距表定起飛約 ' + (diffMin > 1440 ? Math.ceil(diffMin / 1440) + ' 天' : diffMin + ' 分鐘') : '可能尚未起飛或已降落') + '）。<br><span class="muted">來源：' + r.src + '</span>';
+      return;
+    }
+    const a = r.ac;
+    const alt = a.alt_baro === 'ground' ? '地面' : (a.alt_baro != null ? Math.round(a.alt_baro * 0.3048).toLocaleString() + ' m' : '－');
+    const spd = a.gs != null ? Math.round(a.gs * 1.852) + ' km/h' : '－';
+    out.innerHTML = '<div class="trk-live">✈️ <b>飛行中</b>｜高度 ' + alt + '｜地速 ' + spd + (a.track != null ? '｜航向 ' + Math.round(a.track) + '°' : '') + '</div>'
+      + '<span class="muted">位置 ' + (a.lat != null ? a.lat.toFixed(3) + ', ' + a.lon.toFixed(3) : '－') + (a.r ? '｜機號 ' + esc(a.r) : '') + (a.t ? '｜機型 ' + esc(a.t) : '') + '｜來源：' + r.src + '</span>'
+      + (a.hex ? '<br><a href="https://globe.adsb.lol/?icao=' + esc(a.hex) + '" target="_blank" rel="noopener">在地圖上看 ›</a>' : '');
+  } catch(e) {
+    out.innerHTML = '⚠️ 即時航班來源暫時無法連線，請改點下方 Flightradar24／FlightAware。';
+  }
+};
+function autoTrack(){
+  const now = new Date();
+  LIVE.flights.forEach((f, i) => {
+    const dep = new Date(f.date + 'T' + f.dep + ':00+08:00');
+    const arr = new Date(f.date + 'T' + f.arr + ':00+08:00');
+    if (now >= dep - 30 * 60000 && now <= arr.getTime() + 30 * 60000) trackFlight(i);
+  });
+}
+setInterval(() => { if ($('tab5').classList.contains('active')) autoTrack(); }, 60000);
+
+function renderFlightStatus(){
+  const now = new Date();
+  let h = '';
+  LIVE.flights.concat(LIVE.ferries).forEach(f => {
+    const dt = new Date(f.date + 'T' + f.dep + ':00+08:00');
+    const diff = Math.ceil((dt - now) / 86400000);
+    const st = diff > 0 ? '倒數 ' + diff + ' 天' : (diff === 0 ? '今日出發' : '已出發');
+    h += '<div class="fs-row"><div><b>' + esc(f.no) + '</b> ' + esc(f.from_) + '→' + esc(f.to) + '<br><span class="muted">' + esc(f.date) + ' ' + esc(f.dep) + '</span></div>'
+       + '<span class="cd-pill">' + st + '</span></div>';
+  });
+  $('fsBox').innerHTML = h;
+}
+function showBlockedHint(){
+  if (apiOk > 0 || apiFail === 0) { $('blockedBox').innerHTML = ''; return; }
+  $('blockedBox').innerHTML = '<div class="card note-card warn"><div class="ni">🔒</div><div><h4>目前環境封鎖了外部連線</h4>'
+    + '<p>在 Claude 網頁預覽中，瀏覽器會擋下所有外部 API（不論哪一家免費平台）。請改用 <b>GitHub Pages 網址</b>，或把 HTML 檔下載後用手機瀏覽器開啟，天氣、匯率與航班即可正常更新。下方官方查詢連結仍可使用。</p></div></div>';
+}
+window.loadLive = async function(force){
+  if (!force && liveLoaded && Date.now() - liveLoaded < LIVE.autoRefreshMs) return;
+  liveLoaded = Date.now(); apiFail = 0; apiOk = 0;
+  renderFlightStatus();
+  await Promise.all([loadWeather(), loadRates()]);
+  autoTrack();
+  showBlockedHint();
+  $('liveTime').textContent = '更新於 ' + new Date().toLocaleTimeString('zh-TW', {hour:'2-digit', minute:'2-digit'});
+};
+setInterval(() => { if ($('tab5').classList.contains('active')) loadLive(true); }, LIVE.autoRefreshMs);
+
+/* ---------- init ---------- */
+renderOverview(); renderFlights(); renderChecklist(); renderDays(); renderNotes(); renderLiveShell();
+</script>
+</body>
+</html>
