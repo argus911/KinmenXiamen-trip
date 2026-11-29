@@ -6,6 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1A1208">
+<meta name="apple-mobile-web-app-title" content="金廈旅程">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>台中・金門・廈門 四日悠閒旅行</title>
 <style>
 :root{
@@ -581,6 +585,12 @@ setInterval(() => { if ($('tab5').classList.contains('active')) loadLive(true); 
 
 /* ---------- init ---------- */
 renderOverview(); renderFlights(); renderChecklist(); renderDays(); renderNotes(); renderLiveShell();
+/* ---------- PWA：離線快取 ---------- */
+try {
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+} catch(e) {}
 </script>
 </body>
 </html>
