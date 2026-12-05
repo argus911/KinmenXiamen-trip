@@ -463,7 +463,7 @@ function placeCard(p){
 }
 function renderSimBank(){
   const S = SIMBANK;
-  let h = '<div class="card note-card full"><div class="ni">ℹ️</div><div><h4>選擇性項目（非必要行程）</h4><p>此頁僅供參考，未排入每日行程。若決定辦理，下方時間表會取代原行程的部分時段（1/30 下午休息、2/1 上午南普陀寺／八市）。</p></div></div>';
+  let h = '<div class="card note-card full"><div class="ni">ℹ️</div><div><h4>選擇性項目（非必要行程）</h4><p>此頁僅供參考，未排入每日行程。若決定辦理，下方時間表會取代原行程的部分時段（1/30 下午休息、2/1 上午中山公園／八市）。</p></div></div>';
   h += '<div class="card hl full"><h3>📱🏦 門號＋銀行開戶 三步驟</h3><div class="sb-steps">'
     + S.steps.map((s, i) => '<div class="sb-step"><div class="sb-num">' + (i + 1) + '</div><div><b>' + s.i + ' ' + esc(s.h) + '</b><br><span>' + esc(s.d) + ' ' + esc(s.t) + '</span><br><small>' + esc(s.s) + '</small></div></div>').join('')
     + '</div></div>';
